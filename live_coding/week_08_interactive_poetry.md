@@ -77,8 +77,15 @@ sets, not as images:
 - **bpNichol, *First Screening* (1984)** — [preserved at vispo.com](https://vispo.com/bp/introduction.htm),
   with the original BASIC source and a JavaScript port you can read. Kinetic
   poems from 1984, in code students can actually open.
-- **Allison Parrish** — [decontextualize.com](https://www.decontextualize.com/):
-  the poem as the output of a procedure.
+- **Allison Parrish, `shmarkov.py` (2018)** — [live Markov chain](../sketches/markov.html),
+  a p5.js port of her [40-line Python](https://github.com/aparrish) that keeps her
+  function names; more work at [decontextualize.com](https://www.decontextualize.com/).
+  The poem as the output of a procedure: record which word followed every run of
+  *n* words in a source text, then walk those records at random. The sketch
+  highlights the chain's **state** (the last *n* words, all it knows) and shows
+  the follower list it draws from. Two more source texts with the same engine:
+  [an essay](../sketches/markov_bass_deaf.html) and
+  [a lineated poem](../sketches/markov_missing.html).
 
 Ask of each: *What rule moves the text? Where is it working as shape and where as
 readable language?* Then the one that matters most for this project:
@@ -88,6 +95,14 @@ readable language?* Then the one that matters most for this project:
 
 Hold Nichol up against build A. In 1984 the constraint was Apple BASIC; the move
 is identical.
+
+If you take apart Parrish: the reader never touches her text, but the order *n*
+is a rule, and changing it changes the system. Raise *n* one step at a time and
+watch the crossroads (states with more than one follower, like "I miss") thin
+out. In "missing," 36 states branch at *n* = 1 and 4 at *n* = 4; past that the
+chain mostly copies its source.
+Note for LAB 7, due today: this is next-word prediction you can trace word by
+word, and that is the Explanation Test passed completely.
 
 ## 3 · Live build B — "The reader is inside the system" (~15 min)
 
