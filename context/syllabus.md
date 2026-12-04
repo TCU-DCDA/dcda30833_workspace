@@ -85,10 +85,16 @@ research.
 
 ### Required Materials
 
-- **Hardware:** A laptop (Mac / PC / Linux) capable of running a modern code editor.
+- **Hardware:** A laptop (Windows, macOS or Linux) that you can bring to every
+  class and install software on. It must run Visual Studio Code and a current
+  web browser (Chrome, Firefox, Safari or Edge), with working audio output for
+  the sound unit. Most laptops from the last several years meet this.
+- **iPads and Chromebooks:** These devices are not supported in this course. If
+  an iPad or Chromebook is your only computer, contact the instructor to make
+  alternative arrangements.
 - **Software:** All free — the [p5.js Web Editor](https://editor.p5js.org/),
-  Visual Studio Code, and a GitHub account. There are no software costs for this
-  course.
+  Visual Studio Code (with the optional Live Server extension), Git (or GitHub
+  Desktop), and a GitHub account. There are no software costs for this course.
 - **Texts:**
   - *The Nature of Code*, Daniel Shiffman — free online
   - *Getting Started with p5.js*, McCarthy, Reas, and Fry
