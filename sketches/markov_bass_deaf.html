@@ -340,6 +340,7 @@ let output = [];        // the line being generated
 let stepsTaken = 0;
 let done = false;       // reached END or MAX_GEN
 let last = null;        // { state, followers, next } from the most recent step
+let appended = false;   // did the most recent step add a unit to the line?
 let finished = [];      // completed lines, newest first
 let playing = true;
 let lastStepFrame = 0;
@@ -348,6 +349,7 @@ function newLine() {
   if (output.length > 0) finished.unshift(output.join(glue));
   finished = finished.slice(0, 60);
   last = null;
+  appended = false;
   done = false;
   stepsTaken = 0;
   output = starts.length > 0 ? [...random(starts)] : [];
@@ -357,9 +359,10 @@ function step() {
   if (starts.length === 0) return;
   if (done) { newLine(); return; }
   last = nextStep(model, n, output);
+  appended = false;
   stepsTaken++;
   if (last.next === null || stepsTaken >= MAX_GEN) done = true;
-  else output.push(last.next);
+  else { output.push(last.next); appended = true; }
 }
 
 function setup() {
@@ -387,11 +390,16 @@ function draw() {
     return;
   }
 
-  // --- the line being generated, with the current state highlighted ---
+  // --- the line being generated ---
+  // Highlight the state that was just looked up, and draw the unit it produced
+  // in the accent color, so the line matches the panel below. Before the first
+  // step (or after an [end]), nothing was added: highlight the last n units.
   let y = 34;
   label(`generating · order n = ${n} · ${level} level · ${model.size} states in the model`, margin, y);
   y += 38;
-  const end = drawSequence(output, margin, y, maxW, 22, output.length - n);
+  const stateEnd = appended ? output.length - 1 : output.length;   // exclusive
+  const chosenIndex = appended ? output.length - 1 : -1;
+  const end = drawSequence(output, margin, y, maxW, 22, stateEnd - n, stateEnd, chosenIndex);
   if (done) {
     fill(150);
     textSize(14);
@@ -426,8 +434,8 @@ function draw() {
   }
 }
 
-// Draw a sequence unit by unit so the last n units (the state) can be marked.
-function drawSequence(items, x0, y0, maxW, size, stateStart) {
+// Draw a sequence unit by unit so the state and the chosen unit can be marked.
+function drawSequence(items, x0, y0, maxW, size, stateStart, stateEnd, chosenIndex) {
   textSize(size);
   const lineH = size * 1.55;
   let x = x0, y = y0;
@@ -435,12 +443,12 @@ function drawSequence(items, x0, y0, maxW, size, stateStart) {
     const unit = items[i];
     const w = textWidth(unit);
     if (x + w > x0 + maxW && x > x0) { x = x0; y += lineH; }
-    if (i >= stateStart) {
+    if (i >= stateStart && i < stateEnd) {
       noStroke();
       fill(...ACCENT_LIGHT);
       rect(x - 2, y - size * 0.95, max(w, textWidth(" ")) + 4, size * 1.3, 3);
     }
-    fill(INK);
+    fill(i === chosenIndex ? color(...ACCENT) : color(INK));
     text(unit, x, y);
     x += textWidth(unit + glue);
   }
@@ -514,6 +522,8 @@ function wireControls() {
     radio.addEventListener("change", () => { level = radio.value; train(); })
   );
   document.getElementById("retrainBtn").addEventListener("click", train);
+  // opening the source panel shrinks the stage; resize the canvas to match
+  document.querySelector("details").addEventListener("toggle", windowResized);
   document.getElementById("stepBtn").addEventListener("click", () => {
     playing = false;
     document.getElementById("playBtn").textContent = "play";
